@@ -1,0 +1,96 @@
+{
+  "version": 1,
+  "author": "Anonymous maker",
+  "editor": "wokwi",
+  "parts": [
+    {
+      "type": "wokwi-breadboard-mini",
+      "id": "bb1",
+      "top": 298.5,
+      "left": 176.3,
+      "rotate": 90,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-arduino-uno",
+      "id": "uno",
+      "top": 77.4,
+      "left": -106.2,
+      "rotate": 90,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-lcd1602",
+      "id": "lcd1",
+      "top": -108.8,
+      "left": -100,
+      "attrs": { "pins": "i2c" }
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "btn1",
+      "top": 54.2,
+      "left": 172.8,
+      "attrs": { "color": "green", "xray": "1" }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led1",
+      "top": 111.6,
+      "left": 186.2,
+      "attrs": { "color": "red" }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led2",
+      "top": 102,
+      "left": 291.8,
+      "attrs": { "color": "limegreen" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r1",
+      "top": 157.55,
+      "left": 220.8,
+      "attrs": { "value": "200" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r2",
+      "top": 167.15,
+      "left": 316.8,
+      "attrs": { "value": "200" }
+    },
+    {
+      "type": "wokwi-buzzer",
+      "id": "bz1",
+      "top": -2.7,
+      "left": 292.5,
+      "rotate": 90,
+      "attrs": { "volume": "0.1" }
+    },
+    { "type": "wokwi-potentiometer", "id": "pot1", "top": 171.5, "left": -211.4, "attrs": {} }
+  ],
+  "connections": [
+    [ "lcd1:SCL", "uno:A5", "yellow", [ "h-19.2", "v0.3" ] ],
+    [ "lcd1:SDA", "uno:A4", "yellow", [ "h-9.6", "v259.4" ] ],
+    [ "lcd1:GND", "uno:GND.2", "black", [ "h-38.4", "v288" ] ],
+    [ "btn1:1.l", "uno:GND.1", "black", [ "h-38.4", "v86.4" ] ],
+    [ "led1:A", "r1:1", "green", [ "v9.6", "h9.6" ] ],
+    [ "led2:A", "r2:1", "green", [ "v9.6", "h9.6" ] ],
+    [ "r1:2", "uno:9", "green", [ "v0", "h18", "v28.8" ] ],
+    [ "r2:2", "uno:8", "green", [ "v48", "h-250.8" ] ],
+    [ "bz1:2", "uno:10", "green", [ "v67.2", "h-106", "v76.8", "h-9.6" ] ],
+    [ "pot1:SIG", "uno:A0", "yellow", [ "v19.2", "h76.4", "v-9.6" ] ],
+    [ "btn1:2.l", "uno:2", "green", [ "h-28.8", "v192.2" ] ],
+    [ "uno:GND.3", "bb1:1b.j", "black", [ "h-36.3", "v125.2", "h268.8", "v-76.8", "h38.4" ] ],
+    [ "led1:C", "bb1:1b.i", "black", [ "v86.4", "h10" ] ],
+    [ "led2:C", "bb1:1b.h", "black", [ "v115.2", "h-76.4" ] ],
+    [ "uno:5V", "bb1:17b.j", "red", [ "h-65.1", "v153.8" ] ],
+    [ "pot1:VCC", "bb1:17b.i", "red", [ "v220.8", "h373.6" ] ],
+    [ "pot1:GND", "bb1:1b.f", "black", [ "v230.4", "h384" ] ],
+    [ "lcd1:VCC", "bb1:17b.h", "red", [ "h-76.8", "v220.9", "h-48", "v336", "h451.2" ] ],
+    [ "bz1:1", "bb1:1b.g", "black", [ "h0", "v-57.6", "h124.8", "v297.6", "h-172.8" ] ]
+  ],
+  "dependencies": {}
+}
